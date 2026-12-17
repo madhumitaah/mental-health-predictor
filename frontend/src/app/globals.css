@@ -1,0 +1,74 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-paper: #f3f6f5;
+  --color-surface: #ffffff;
+  --color-ink: #17212b;
+  --color-muted: #566370;
+  --color-line: #d6dfdd;
+  --color-spruce: #0f5c54;
+  --color-spruce-deep: #0a3f3a;
+  --color-spruce-wash: #e3efed;
+  --color-good: #2f7d4f;
+  --color-fair: #b7791f;
+  --color-low: #b4453a;
+  --font-sans: "Instrument Sans Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Fraunces Variable", Georgia, "Times New Roman", serif;
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+    scroll-behavior: smooth;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+  body {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-spruce);
+    outline-offset: 2px;
+  }
+  ::selection {
+    background: var(--color-spruce-wash);
+  }
+  input[type="number"] {
+    appearance: textfield;
+    -moz-appearance: textfield;
+  }
+  input[type="number"]::-webkit-outer-spin-button,
+  input[type="number"]::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg px-5 py-2.5 text-sm font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-60;
+  }
+  .btn-primary {
+    @apply bg-spruce text-white hover:bg-spruce-deep;
+  }
+  .btn-quiet {
+    @apply border border-line bg-surface text-ink hover:bg-spruce-wash;
+  }
+  .input {
+    @apply w-full rounded-lg border border-line bg-surface px-3.5 py-2.5 text-[15px] text-ink transition-colors placeholder:text-muted/70 hover:border-spruce/40 aria-[invalid=true]:border-low;
+  }
+  .spinner {
+    @apply inline-block size-4 animate-spin rounded-full border-2 border-white/40 border-t-white;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .spinner {
+      animation-duration: 2.5s;
+    }
+  }
+}
